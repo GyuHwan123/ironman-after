@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useRoutine } from '../context/RoutineContext.jsx';
 import PageWrapper from '../layouts/PageWrapper';
 import axios from 'axios';
+import { Clock, Dumbbell } from 'lucide-react'; // 상단 import
 
 const RoutinePage = () => {
   const navigate = useNavigate();
@@ -32,6 +33,7 @@ const RoutinePage = () => {
   navigate('/routinedetail', {
     state: {
       routine: {
+        routineId: routine.routineId,
         name: routine.title,
         summary: routine.summary,
         exercises: routine.exercises.map((e) => ({
@@ -39,12 +41,14 @@ const RoutinePage = () => {
           part: e.part,
           sets: e.sets,
           reps: e.reps,
+          breaktime: e.breaktime,
           exerciseTime: e.exerciseTime,
+          exerciseId: e.exerciseId,
         })),
       },
-    },
-  });
-};
+    }
+    });
+  };
 
   const handleDeleteRoutine = async (routineId) => {
   const confirmed = window.confirm('정말 이 루틴을 삭제하시겠습니까?');
@@ -73,6 +77,7 @@ const RoutinePage = () => {
         sets: 3,
         reps: 10,
         exerciseTime: 60,
+        breaktime: 30,
         description: '운동을 선택해주세요',
         image: '/images/sample-placeholder.png',
       }
@@ -83,11 +88,15 @@ const RoutinePage = () => {
 };
 
 
-  const handleChatbotNavigate = () => {
-    navigate('/chatbot', { state: { from: '/routine' } });
-  };
+const handleChatbotNavigate = () => {
+  navigate('/chatbot', { state: { from: '/routine' } });
+};
 
-  return (
+const handleStartRoutine = (routine) => {
+navigate('/postureanalysis', { state: { routine } });
+};
+ 
+return (
     <PageWrapper>
       <div className="routine-container">
         <div className="routine-tab">
@@ -115,11 +124,14 @@ const RoutinePage = () => {
 
             <div className="routine-card-list">
               {routines.map((r, index) => (
-                <div key={index} className="routine-card">
+                <div key={index} className="routine-card-rp">
                   <div className="routine-card-header">
-                    <h2>{r.title}</h2>
+                    <div className="routine-title-summary">
+                      <h2 className="routine-name">{r.title || r.name}</h2>
+                      {r.summary && <span className="routine-summary-inline">{r.summary}</span>}
+                    </div>
                     <span
-                      className="delete-btn"
+                      className="delete-btn-rp"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleDeleteRoutine(r.routineId);
@@ -128,13 +140,32 @@ const RoutinePage = () => {
                       X
                     </span>
                   </div>
-                  <p>⏱ {r.exerciseTime < 60
-                        ? `${r.exerciseTime}초`
-                        : `${(r.exerciseTime / 60)}분`}</p>
-                  <p>💪 {r.exercises.length > 0 ? r.exercises[0].exerciseName : '운동없음'}</p>
+                  {r.summary && <p className="routine-summary">{r.summary}</p>}
+                            <p>⏱ { r.exercises && r.exercises.length > 0
+                ? (() => {
+                    const totalSeconds = r.exercises.reduce((acc, cur) => {
+                      const time = (cur.exerciseTime || 0);
+                      const rest = (cur.breaktime || 0);
+                      const sets = (cur.sets || 1);
+                      return acc + (time + rest) * sets;
+                    }, 0);
+
+                    const minutes = Math.floor(totalSeconds / 60);
+                    const seconds = totalSeconds % 60;
+
+                    return minutes > 0
+                      ? `${minutes}분 ${seconds > 0 ? `${seconds}초` : ''}`
+                      : `${seconds}초`;
+                  })()
+                : '0초'}</p>
+                  <p>
+                    💪 {r.exercises.length > 0 
+                          ? r.exercises.map((ex, idx) => ex.exerciseName).join(', ')
+                          : '운동없음'}
+                  </p>
                   <button className="start-routine-btn"
                     onClick={(e) => {
-                      e.stopPropagation();
+                      handleStartRoutine(r);
                     }}
                   >루틴 시작하기</button>
                   <div className="routine-card-click-layer" onClick={() => handleRoutineClick(r)} />

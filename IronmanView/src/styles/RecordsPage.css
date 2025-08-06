@@ -1,0 +1,169 @@
+.records-container {
+  padding: 20px;
+  color: white;
+  width: 100%; /* ✅ 전체 가로 차지 */
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0; /* ✅ flexbox에서 콘텐츠 잘림 방지 */
+}
+
+.records-title {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+.records-date-range {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* ✅ 작은 화면에서는 줄바꿈 */
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.records-date-input {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.05);
+  padding: 6px 10px;
+  border-radius: 8px;
+  flex: 0 1 auto;
+}
+
+.records-date-picker-input {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 0.95rem;
+  outline: none;
+  width: 100px;
+}
+
+.icon {
+  color: #fbd157;
+  font-size: 1rem;
+}
+
+.records-btn-search,
+.records-btn-stat {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.records-btn-search {
+  background-color: #fbd157;
+  color: #111;
+}
+
+.records-btn-stat {
+  background-color: #444;
+  color: #fff;
+}
+
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.record-item {
+  background-color: #222;
+  border-radius: 8px;
+  padding: 12px;
+  transition: background 0.2s;
+}
+
+.record-item:hover {
+  background-color: #2a2a2a;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.record-date {
+  font-size: 1rem;
+}
+
+.btn-feedback {
+  background-color: #444;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+.record-body {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.routine-toggle {
+  background: none;
+  border: none;
+  color: #fbd157;
+  font-size: 1rem;
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+.routine-label,
+.indiv-label {
+  font-size: 0.95rem;
+}
+
+.exercise-list {
+  margin-top: 8px;
+  padding-left: 18px;
+}
+
+.exercise-list li {
+  list-style: disc;
+  color: #ccc;
+  margin-bottom: 4px;
+}
+
+.no-records {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #1e1e1e;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 430px;
+  padding: 20px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px; right: 8px;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: #fff;
+  cursor: pointer;
+}

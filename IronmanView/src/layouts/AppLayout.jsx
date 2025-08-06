@@ -19,13 +19,13 @@ const AppLayout = () => {
 
   return (
     <div className="app-layout">
-      <div className="left-panel">
+      {/* <div className="left-panel">
         <div className="branding">
           <span className='text-3d-smalltitle'>team:</span>
           <h1 className="text-3d-title">Ironman</h1>
           <span className="text-3d-content">AI 홈 트레이닝 서비스</span>
         </div>
-      </div>
+      </div> */}
 
       <div className="right-panel">
         <div className="right-content">
@@ -75,6 +75,12 @@ const getPageDescription = (path) => {
       return '메인화면';
     case '/write':
       return '게시글 작성하기'
+    case '/workoutresult':
+      return '운동 결과'
+    case '/posture-feedback':
+      return '자세확인 페이지'
+    case '/ranking':
+      return '랭킹'
     default:
       if (path.startsWith('/edit/')) return '게시글 수정페이지';
       return '';
