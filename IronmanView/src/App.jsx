@@ -1,10 +1,8 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
-
-// Context 추가
 import { AuthProvider } from './context/AuthContext';
+import { RoutineProvider } from './context/RoutineContext';
 
-// 기존 페이지들
 import HomePage from './pages/HomePage';
 import Training from './components/TrainingCam';
 import LoginPage from './pages/LoginPage';
@@ -14,14 +12,23 @@ import OnboardingPage from './pages/OnboardingPage';
 import SchedulePage from './pages/SchedulePage';
 import SurveyPage from './pages/SurveyPage';
 import RoutinePage from './pages/RoutinePage';
-
-// 추가된 페이지들
+import RoutineDetail from './pages/RoutineDetail';
+import ExerciseSearch from './pages/ExerciseSearch';
 import MyPage from './pages/MyPage';
 import ProfileEditPage from './pages/ProfileEditPage';
 import EnvironmentSettingPage from './pages/EnvironmentSettingPage';
-
-// 시험 페이지
-import FontTest from './pages/FontTest';
+import PostureAnalysisPage from './pages/PostureAnalysisPage';
+import StatisticsPage from './pages/StatisticsPage';
+import WorkoutResultPage from './pages/WorkoutResultPage';
+import RankingPage from './pages/RankingPage';
+import MainDashboardPage from './pages/MainDashboardPage';
+import AppLayout from './layouts/AppLayout';
+import BoardPage from './pages/BoardPage';
+import PostDetailPage from './pages/PostDetailPage';
+import PostureDetailPage from './pages/PostureDetailPage';
+import PostureFeedbackPage from './pages/PostureFeedbackPage';
+import BoardWritePage from './pages/BoardWritePage';
+import EditPostPage from './pages/EditPostPage';
 
 const AppRoutes = () => {
   const location = useLocation();
@@ -39,36 +46,61 @@ const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<HomePage isLoggedIn={isLogin} />} />
-      <Route path="/training" element={<Training />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<SignupPage />} />
-      <Route path="/chatbot" element={<ChatBotPage />} />
-      <Route path="/onboarding" element={<OnboardingPage />} />
-      <Route path="/schedulepage" element={<SchedulePage />} />
-      <Route path="/survey" element={<SurveyPage />} />
-      <Route path="/routine" element={<RoutinePage />} />
-      <Route path="/mypage" element={<MyPage />} />
-      <Route path="/profile-edit" element={<ProfileEditPage />} />
-      <Route path="/settings" element={<EnvironmentSettingPage />} />
-      <Route path="/font" element={<FontTest />} />
+      <Route path="/" element={<AppLayout />}>
+        <Route path="training" element={<Training />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route path="signup" element={<SignupPage />} />
+        <Route path="chatbot" element={<ChatBotPage />} />
+        <Route path="onboarding" element={<OnboardingPage />} />
+        <Route path="schedulepage" element={<SchedulePage />} />
+        <Route path="survey" element={<SurveyPage />} />
+        <Route path="routine" element={<RoutinePage />} />
+        <Route path="routinedetail" element={<RoutineDetail />} />
+        <Route path="search" element={<ExerciseSearch />} />
+        <Route path="mypage" element={<MyPage />} />
+        <Route path="profile-edit" element={<ProfileEditPage />} />
+        <Route path="settings" element={<EnvironmentSettingPage />} />
+        <Route path="statistics" element={<StatisticsPage />} />
+        <Route path="workoutresult" element={<WorkoutResultPage />} />
+        <Route path="ranking" element={<RankingPage />} />
+        <Route path="main" element={<MainDashboardPage />} />
+        <Route path="board" element={<BoardPage />} />
+        <Route path="post/:id" element={<PostDetailPage />} /> 
+        <Route path="/posture-detail" element={<PostureDetailPage />} />
+        <Route path="/posture-feedback" element={<PostureFeedbackPage />} />
+        <Route path="/write" element={<BoardWritePage />} />
+        <Route path="edit/:id" element={<EditPostPage />} />
+      </Route>
+      <Route path="postureanalysis" element={<PostureAnalysisPage />} />
     </Routes>
-  );
+  ); 
 };
 
 function App() {
+  const isLogin = !!localStorage.getItem('user');
+  const isLanding = window.location.pathname === '/' && !isLogin;
+
   return (
     <AuthProvider>
-      <Router>
-        <div style={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          height: '100vh',
-          backgroundColor: '#f5f5f5'
-        }}>
-          <AppRoutes />
-        </div>
-      </Router>
+      <RoutineProvider>
+        <Router>
+          {isLanding ? (
+            <AppRoutes />
+          ) : (
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                height: '100vh',
+                backgroundColor: '#000000ff',
+              }}
+            >
+              <AppRoutes />
+            </div>
+          )}
+        </Router>
+      </RoutineProvider>
     </AuthProvider>
   );
 }

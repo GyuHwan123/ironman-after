@@ -1,35 +1,94 @@
 import React, { useState, useEffect } from 'react';
 import '../styles/RoutinePage.css';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useRoutine } from '../context/RoutineContext.jsx';
+import PageWrapper from '../layouts/PageWrapper';
+import axios from 'axios';
 
 const RoutinePage = () => {
   const navigate = useNavigate();
-  const location = useLocation();
   const [activeTab, setActiveTab] = useState('routine');
-  const [savedRoutines, setSavedRoutines] = useState([]);
+  const { savedRoutines, deleteRoutine } = useRoutine();
+  const [routines, setRoutines] = useState([]);  // 🔧 추가
+  const isSurveyCompleted = true; // 또는 false, 또는 상태로 관리
 
-  // 새로운 루틴 저장
+   // ✅ 루틴 목록을 서버에서 불러오기
   useEffect(() => {
-    const newRoutine = location.state?.newRoutine;
-    if (newRoutine) {
-      setSavedRoutines((prev) => [...prev, newRoutine]);
-    }
-  }, [location.state]);
+    const fetchRoutines = async () => {
+      try {
+        const response = await axios.get('http://localhost:329/web/api/routine/list', {
+          withCredentials: true,
+        });
+        setRoutines(response.data); // 서버에서 받은 루틴 목록
+      } catch (error) {
+        console.error('루틴 목록 불러오기 실패:', error);
+      }
+    };
+
+    fetchRoutines();
+  }, []);
 
   const handleRoutineClick = (routine) => {
-    navigate('/routinedetail', { state: { routine } });
-  };
+  navigate('/routinedetail', {
+    state: {
+      routine: {
+        name: routine.title,
+        summary: routine.summary,
+        exercises: routine.exercises.map((e) => ({
+          name: e.name,
+          part: e.part,
+          sets: e.sets,
+          reps: e.reps,
+          exerciseTime: e.exerciseTime,
+        })),
+      },
+    },
+  });
+};
+
+  const handleDeleteRoutine = async (routineId) => {
+  const confirmed = window.confirm('정말 이 루틴을 삭제하시겠습니까?');
+  if (!confirmed) return;
+
+  try {
+    await axios.delete(`http://localhost:329/web/api/routine/${routineId}`, {
+      withCredentials: true,
+    });
+
+    // 프론트 목록에서도 삭제
+    setRoutines((prev) => prev.filter((r) => r.routineId !== routineId));
+  } catch (error) {
+    console.error('루틴 삭제 실패:', error);
+  }
+};
+
 
   const handleAddRoutine = () => {
-    navigate('/routinedetail');
+  const newRoutine = {
+    name: `루틴 ${String.fromCharCode(65 + savedRoutines.length)}`,
+    exercises: [
+      {
+        name: '운동 선택',
+        part: '',
+        sets: 3,
+        reps: 10,
+        exerciseTime: 60,
+        description: '운동을 선택해주세요',
+        image: '/images/sample-placeholder.png',
+      }
+    ]
   };
+
+  navigate('/routinedetail', { state: { routine: newRoutine } });
+};
+
 
   const handleChatbotNavigate = () => {
     navigate('/chatbot', { state: { from: '/routine' } });
   };
 
   return (
-    <div className="routine-wrapper">
+    <PageWrapper>
       <div className="routine-container">
         <div className="routine-tab">
           <button className={activeTab === 'routine' ? 'tab active' : 'tab'} onClick={() => setActiveTab('routine')}>
@@ -44,19 +103,44 @@ const RoutinePage = () => {
           <div>
             <div className="top-row">
               <h3>오늘의 루틴</h3>
-              <button className="survey-btn">설문조사 하기</button>
+              <div className='top-row'>
+                {!isSurveyCompleted && (
+                  <button className="survey-btn" onClick={handleSurveyNavigate}>설문조사 하기</button>
+                )}
+                <button className="survey-btn" onClick={() => navigate('/schedulepage')}>스케쥴 확인하기</button>
+                {/* ✅ 임시 초기화 버튼 */}
+            
+              </div>
             </div>
 
             <div className="routine-card-list">
-              {savedRoutines.map((r, index) => (
-                <div key={index} className="routine-card" onClick={() => handleRoutineClick(r)}>
-                  <h2>{r.name}</h2>
-                  <p>⏱ {r.duration}분</p>
-                  <p>💪 {r.exercises.join(', ')}</p>
+              {routines.map((r, index) => (
+                <div key={index} className="routine-card">
+                  <div className="routine-card-header">
+                    <h2>{r.title}</h2>
+                    <span
+                      className="delete-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDeleteRoutine(r.routineId);
+                      }}
+                    >
+                      X
+                    </span>
+                  </div>
+                  <p>⏱ {r.exerciseTime < 60
+                        ? `${r.exerciseTime}초`
+                        : `${(r.exerciseTime / 60)}분`}</p>
+                  <p>💪 {r.exercises.length > 0 ? r.exercises[0].exerciseName : '운동없음'}</p>
+                  <button className="start-routine-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                    }}
+                  >루틴 시작하기</button>
+                  <div className="routine-card-click-layer" onClick={() => handleRoutineClick(r)} />
                 </div>
               ))}
 
-              {/* 무조건 추가 버튼 표시 */}
               <div className="add-routine-card" onClick={handleAddRoutine}>
                 ＋ 루틴 추가하기
               </div>
@@ -81,7 +165,7 @@ const RoutinePage = () => {
           </div>
         )}
       </div>
-    </div>
+    </PageWrapper>
   );
 };
 
