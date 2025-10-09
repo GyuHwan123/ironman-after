@@ -1,466 +1,286 @@
-/* MainDashboardPage.css */
+/* src/styles/MainDashboardPage.css */
 
-.main-container {
-  max-width: 500px;
-  width: 85%;
-  margin: 0 auto;
-  padding: 20px;
-  font-family: 'Pretendard', sans-serif;
-  color: white;
-}
-
+/* ---------- 페이지 배경 ---------- */
 .dark-background {
-  background-color: #1c1c1c;
-  min-height: 100vh;
-}
-
-/* 상단 헤더 */
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.logo-fixed {
-  height: 40px;
-  width: auto;
-  object-fit: contain;
-  cursor: pointer;
-}
-
-/* 로그아웃 버튼 */
-.logout-btn {
-  background: none;
-  color: white;
-  border: none;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-/* 카드 공통 */
-.dark-card {
-  background-color: #2b2b2b;
-  border-radius: 16px;
-  padding: 16px;
-  margin-top: 16px;
-  transition: background-color 0.3s;
-}
-
-.clickable-card:hover {
-  background-color: #3a3a3a;
-  transition: background-color 0.2s;
-}
-
-/* 프로필 */
-.profile-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
+  color: #fff;
+  font-family: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Apple SD Gothic Neo', '맑은 고딕', 'Malgun Gothic', sans-serif;
+  padding: 56px clamp(16px, 3vw, 40px) 160px;
   position: relative;
+  isolation: isolate;
 }
 
-.profile-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex: 1;
+.dark-background::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(0,0,0,.66), rgba(0,0,0,.66)),
+    url("/images/bg/fitness_center5.jpg") center / cover no-repeat;
+  z-index: -1;
+  pointer-events: none;
 }
 
-.profile-img {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  object-fit: cover;
-}
-
-.profile-texts {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.welcome-text {
-  font-size: 12px;
-  color: #bbb;
-  margin: 0;
-}
-
-.username-text {
-  font-size: 15px;
-  font-weight: bold;
-  margin: 0;
-}
-
-.edit-btn {
-  background-color: #FBD157;
-  color: black;
-  border: none;
-  border-radius: 8px;
-  padding: 6px 12px;
-  cursor: pointer;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.notification {
-  font-size: 20px;
-  position: relative;
-  margin-left: 8px;
-  cursor: pointer;
-}
-
-.badge {
-  background-color: red;
-  color: white;
-  border-radius: 50%;
-  font-size: 10px;
-  padding: 2px 6px;
-  position: absolute;
-  top: -6px;
-  right: -10px;
-}
-
-/* 오늘 루틴 */
-.routine-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  cursor: pointer;
-}
-
-.routine-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 15px;
-}
-
-.routine-title {
-  font-weight: bold;
-}
-
-.routine-name {
-  color: #FBD157;
-}
-
-.routine-detail {
-  font-size: 13px;
-  color: #ddd;
-  padding-left: 4px;
-}
-
-/* 대시보드 */
-.dashboard {
-  margin-top: 20px;
-}
-
-.dashboard-row {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.dashboard-card {
-  flex: 1;
-  min-width: 170px;
-  text-align: center;
-  padding: 12px;
-  cursor: pointer;
-}
-
-.dashboard-card p {
-  margin: 0;
-  font-weight: bold;
-  font-size: 15px;
-}
-
-.dashboard-card span {
-  font-size: 12px;
-  color: #ccc;
-}
-
-/* 캘린더 */
-.calendar-card {
-  text-align: center;
-}
-
-.calendar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: bold;
-  font-size: 15px;
-  margin-bottom: 10px;
-}
-
-.arrow {
-  cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.arrow:hover {
-  transform: scale(1.2);
-  color: #FBD157;
-}
-
-.weekly-goal {
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-.circular-progress {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
+/* ---------- 메인 컨테이너 ---------- */
+.main-container {
+  max-width: min(1480px, 92vw);
   margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: conic-gradient(#a5eb47 0% 0%, #333 0% 100%);
 }
 
-.circular-progress-text {
-  color: white;
-  font-weight: bold;
-  font-size: 16px;
+/* ---------- GRID: 중간폭에서 비정상 세로쪼개짐 방지 ---------- */
+.dashboard-grid {
+  display: grid;
+  --gap: clamp(18px, 2.2vw, 36px);
+  gap: var(--gap);
+  grid-auto-rows: minmax(210px, auto);
 }
 
-.calendar-body {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 10px;
-  flex-wrap: wrap;
+/* 데스크톱: 가운데 열이 너무 얇아지지 않도록 최소폭 보장 */
+.dashboard-grid.has-survey {
+  grid-template-columns: 360px minmax(560px, 1.25fr) 420px; /* ✅ 중앙 열 최소 560px */
+  grid-template-areas:
+    "profile start  donut"
+    "builder start  donut"
+    "survey  stats  records"
+    "community ranking chatbot";
+}
+.dashboard-grid.no-survey {
+  grid-template-columns: 360px minmax(560px, 1.25fr) 420px; /* ✅ 중앙 열 최소 560px */
+  grid-template-areas:
+    "profile start  donut"
+    "builder start  donut"
+    "stats   records records"
+    "community ranking chatbot";
 }
 
-.calendar-day {
-  width: 42px;
-  height: 42px;
+/* ---------- 공통 카드 ---------- */
+.card.dark-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 18px;
+  padding: clamp(18px, 1.6vw, 28px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card.dark-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 24px rgba(251,209,87,0.35);
+  border-color: rgba(251,209,87,0.35);
+}
+.clickable-card { cursor: pointer; }
+.card-icon { font-size: 24px; color: #FBD157; }
+
+/* ---------- 개별 영역 ---------- */
+.profile-card { grid-area: profile; display:flex; align-items:center; gap:14px; min-height: 96px; }
+.profile-img  { width:56px; height:56px; border-radius:50%; object-fit:cover; }
+.muted        { color:#f5f5f5; opacity:.9; font-size:13px; }
+.profile-name { font-size:18px; font-weight:800; color:#ffffff; }
+
+/* 1순위 히어로 */
+.start-card   { grid-area: start; padding: clamp(24px, 2.2vw, 32px); min-height: 300px; position: relative; overflow: hidden; display:flex; flex-direction:column; justify-content:center; }
+.start-card.hero {
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(251,209,87,0.18), rgba(0,0,0,0)) ,
+    rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.start-card.hero::after{
+  content:"";
+  position:absolute; right:-40px; bottom:-40px; width:260px; height:260px; border-radius:50%;
+  background: radial-gradient(closest-side, rgba(165,235,71,.22), transparent 70%);
+  filter: blur(3px);
+}
+.start-title  { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; line-height: 1.15; margin-top: 6px; color:#ffffff; word-break: keep-all; }
+.start-accent { color:#FBD157; font-weight: 900; }
+.start-desc   { margin-top:12px; color:#f5f5f5; font-size: 14px; }
+.disabled-card{ opacity:.6; pointer-events:none; }
+
+/* 우측 달성률 */
+.donut-card   { grid-area: donut; text-align:center; display:flex; flex-direction:column; justify-content:center; min-height: 300px; }
+.card-header  { display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom: 10px; }
+.card-title   { font-weight:900; font-size:18px; color:#ffffff; }
+.card-subtitle{ font-size:12px; color:#e0e0e0; }
+
+/* 2순위 빌더 */
+.builder-card { grid-area: builder; display:flex; align-items:center; gap:16px; min-height: 210px; }
+.builder-title{ font-size: 20px; font-weight: 800; color:#ffffff; }
+
+/* 설문 카드 */
+.survey-card  { grid-area: survey; display:flex; align-items:center; gap:18px; position:relative; overflow:hidden; min-height: 210px; }
+.survey-badge {
+  position:absolute; top:12px; right:12px;
+  font-size:12px; color:#111; background:#FBD157; padding:4px 8px; border-radius:999px; font-weight:800;
+}
+.survey-content .survey-title { font-size:20px; font-weight:900; margin-bottom:6px; color:#ffffff; }
+.survey-desc  { color:#f5f5f5; margin: 6px 0 14px; }
+.survey-btn   {
+  background:#FBD157; color:#111; border:none; border-radius:10px; padding:10px 14px; font-weight:900;
+  box-shadow: 0 6px 16px rgba(251,209,87,.35);
+}
+
+/* 통계 */
+.stats-card   { grid-area: stats; min-height: 260px; }
+.recharts-tooltip {
+  background: rgba(0,0,0,.85);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.12);
+  padding: 10px 12px;
   border-radius: 10px;
-  line-height: 42px;
-  text-align: center;
-  font-size: 14px;
-  background-color: #444;
-  cursor: pointer;
-  color: white;
-  transition: transform 0.1s ease;
-}
-
-.calendar-day:hover {
-  transform: scale(1.05);
-}
-
-.calendar-day.exercised {
-  background-color: #31cc53; /* 초록 */
-}
-
-.calendar-day.has-routine {
-  background-color: #3498db; /* 파랑 */
-}
-
-.calendar-day.today-has-routine {
-  background-color: #ff6b6b; /* 빨강 */
-}
-
-.calendar-day.today-no-routine {
-  background-color: #111;
-  border: 1px solid #777;
-}
-
-.calendar-day.none {
-  background-color: #666;
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  margin-top: 12px;
   font-size: 12px;
-  color: #ccc;
 }
+.tooltip-title { font-weight: 900; margin-bottom: 6px; color:#ffffff; }
+.tooltip-line  { display:flex; align-items:center; gap:8px; }
+.tooltip-line .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+.tooltip-total { margin-top:6px; font-weight: 800; color:#FBD157; }
+.tooltip-subtitle { margin-top:8px; font-weight:800; color:#ffffff; }
+.tooltip-list { margin:6px 0 0 0; padding-left:14px; color:#e0e0e0; }
 
-.legend-box {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  margin-right: 6px;
-  vertical-align: middle;
+/* 운동 기록 */
+.records-card { grid-area: records; min-height: 260px; }
+.sparkbar {
+  display:flex; align-items:flex-end; gap:8px; height: 64px; margin: 12px 0 8px;
 }
+.sparkbar-bar {
+  width: 10px; border-radius: 4px; background: linear-gradient(180deg, rgba(251,209,87,.9), rgba(251,209,87,.25));
+  box-shadow: 0 2px 10px rgba(251,209,87,.25);
+}
+.recent-list { display:flex; flex-direction:column; gap:10px; margin-top: 6px; }
+.recent-item {
+  display:grid; grid-template-columns: 64px 1fr auto; gap:12px;
+  padding:10px 12px; border:1px solid rgba(255,255,255,.08); border-radius:12px;
+  background: rgba(255,255,255,.05);
+}
+.recent-date { font-weight:800; font-size:12px; color:#e0e0e0; }
+.recent-min  { font-weight:900; color:#A5EB47; }
+.recent-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.tag { background: rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.08); padding:2px 8px; border-radius:999px; font-size:12px; color:#e0e0e0; }
+.records-cta { margin-top:10px; font-weight:800; color:#f5f5f5; }
 
-.legend .green { background-color: #31cc53; }
-.legend .blue { background-color: #3498db; }
-.legend .red { background-color: #ff6b6b; }
-.legend .gray { background-color: #444; }
-.legend .black { background-color: #111; }
+/* 커뮤니티 */
+.community-card{ grid-area: community; min-height: 220px; }
+.post-preview {
+  background: rgba(255,255,255,0.05);
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.post-preview h4 { margin:0 0 4px; font-size:14px; font-weight:800; color:#ffffff; }
+.post-preview p  { margin:0; font-size:12px; color:#f5f5f5; }
 
 /* 랭킹 */
-.ranking-card {
-  margin-top: 24px;
-  padding: 16px;
-}
+.ranking-card { grid-area: ranking; min-height: 220px; }
+.ranking-list { list-style:none; padding:0; margin:0; }
+.ranking-list li { font-size:14px; margin-bottom:8px; color:#ffffff; }
+.my-rank { margin-top:10px; color:#f5f5f5; font-size:13px; }
 
-.ranking-card ol {
-  margin: 0;
-  padding-left: 20px;
-  font-size: 14px;
-}
+/* 챗봇 카드 */
+.chatbot-card { grid-area: chatbot; background: linear-gradient(135deg, rgba(0,191,255,0.12), rgba(0,0,0,0.06)); min-height: 220px; }
 
-.my-rank {
-  font-size: 12px;
-  margin-top: 10px;
-  color: #bbb;
+/* ---------- 캘린더 도넛(중앙 레이블) ---------- */
+.calendar-progress { position: relative; display:flex; justify-content:center; margin: 8px 0 10px; }
+.percent-label {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-size:18px; font-weight:800; color:#ffffff;
 }
+.calendar-body { display:flex; gap:8px; justify-content:center; margin-top:8px; }
+.calendar-day {
+  flex:1; min-width:28px; padding:8px 0; border-radius:8px; font-size:13px;
+  background:#2b2b2b; color:#fff; text-align:center;
+}
+.calendar-day.exercised   { background:#A5EB47; color:#111; }
+.calendar-day.has-routine { background:#FBD157; color:#111; }
+.calendar-legend { margin-top:10px; font-size:12px; color:#f5f5f5; display:flex; align-items:center; gap:14px; justify-content:center; }
+.legend-dot { width:10px; height:10px; border-radius:2px; display:inline-block; }
+.legend-dot.routine { background:#FBD157; }
+.legend-dot.done    { background:#A5EB47; }
 
-/* 챗봇 */
+/* ---------- 우하단 고정 챗봇 버튼 ---------- */
 .chatbot-section {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  text-align: center;
-  cursor: pointer;
-  z-index: 100;
+  position: fixed; bottom: 28px; right: 28px; z-index: 999; text-align:center;
 }
-
 .chatbot-bubble {
-  width: 48px;
-  height: 48px;
-  background-color: #444;
-  color: white;
-  font-size: 24px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 4px;
-  transition: background-color 0.2s;
+  width: 56px; height: 56px; border-radius: 50%;
+  background:#FBD157; color:#111; display:flex; align-items:center; justify-content:center;
+  font-size: 26px; box-shadow: 0 8px 22px rgba(251,209,87,.45);
+  transition: transform .25s ease;
+}
+.chatbot-section:hover .chatbot-bubble { transform: scale(1.08); }
+.chatbot-label { margin-top:6px; font-weight:700; color:#ffffff; }
+
+/* ---------- 중간폭(1300px 이하)에서 2열로 재배치 — 글자 세로쪼개짐 방지 ---------- */
+@media (max-width: 1300px) {
+  .dark-background { padding: 44px 20px 130px; }
+
+  .dashboard-grid.has-survey,
+  .dashboard-grid.no-survey {
+    grid-template-columns: 1fr 1fr;                /* ✅ 2열 */
+    grid-auto-rows: minmax(200px, auto);
+  }
+
+  .dashboard-grid.has-survey {
+    grid-template-areas:
+      "profile donut"
+      "start   start"
+      "builder stats"
+      "survey  records"
+      "community ranking"
+      "chatbot  chatbotshadow";
+  }
+  /* chatbotshadow는 빈 영역: 그리드 정렬을 위한 더미 이름 */
+  .dashboard-grid.no-survey {
+    grid-template-areas:
+      "profile donut"
+      "start   start"
+      "builder stats"
+      "records records"
+      "community ranking"
+      "chatbot  chatbotshadow";
+  }
+
+  .start-card { min-height: 260px; }
+  .start-title { font-size: 30px; }
 }
 
-.chatbot-section:hover .chatbot-bubble {
-  background-color: #FBD157;
-  color: black;
+/* ---------- 태블릿 ---------- */
+@media (max-width: 1100px) {
+  .dark-background { padding: 40px 20px 120px; }
+
+  .dashboard-grid.has-survey,
+  .dashboard-grid.no-survey {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "profile donut"
+      "start   start"
+      "builder start"
+      "survey  stats"
+      "records records"
+      "community ranking"
+      "chatbot  chatbotshadow";
+  }
+  .start-title { font-size: 28px; }
 }
 
-.chatbot-section p {
-  font-size: 12px;
-  color: white;
-  transition: color 0.2s;
-}
+/* ---------- 모바일 ---------- */
+@media (max-width: 680px) {
+  .dark-background { padding: 24px 14px 110px; }
 
-.chatbot-section:hover p {
-  color: #FBD157;
+  .dashboard-grid.has-survey,
+  .dashboard-grid.no-survey {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "profile"
+      "start"
+      "builder"
+      "donut"
+      "survey"
+      "stats"
+      "records"
+      "community"
+      "ranking"
+      "chatbot";
+  }
+  .start-card { min-height: 220px; }
+  .start-title { font-size: 24px; }
 }
-
-/* 가시성 개선용: 어두운 배경이면 흰 글씨 / 밝은 배경이면 검은 글씨 */
-.text-auto {
-  transition: color 0.3s ease;
-}
-
-.dark-card .text-auto,
-.dark-background .text-auto {
-  color: white;
-}
-
-.light-bg .text-auto {
-  color: black;
-}
-.notification-icon {
-  font-size: 20px;
-  position: relative;
-  cursor: pointer;
-}
-
-.notification-dropdown {
-  position: absolute;
-  top: 36px;
-  right: 0;
-  width: 220px;
-  background-color: #333;
-  color: white;
-  border: 1px solid #444;
-  border-radius: 8px;
-  padding: 10px;
-  font-size: 13px;
-  z-index: 200;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-}
-
-.notification-dropdown p {
-  margin: 5px 0;
-  word-break: keep-all;
-}
-/* 📌 기존 스타일은 유지한 채 추가만 해주세요 */
-
-.board-card {
-  margin-top: 20px;
-  padding: 20px;
-  background-color: #1f1f1f;
-  border-radius: 10px;
-  color: white;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-  transition: transform 0.2s ease;
-}
-
-.board-card:hover {
-  transform: translateY(-3px);
-}
-
-.board-title {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 12px;
-}
-
-.board-empty {
-  padding: 10px;
-  text-align: center;
-  color: #bbb;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.board-empty strong {
-  color: #ffdf58;
-}
-
-.board-preview .post-preview {
-  background-color: #2a2a2a;
-  padding: 10px 15px;
-  margin-bottom: 10px;
-  border-radius: 8px;
-}
-
-.board-preview .post-preview h4 {
-  margin: 0;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.board-preview .post-preview p {
-  margin: 6px 0 0;
-  color: #ccc;
-  font-size: 14px;
-}
-
-.board-preview .view-more {
-  text-align: right;
-  color: #aaa;
-  font-size: 13px;
-  margin-top: 8px;
-  cursor: pointer;
-}
-.full-width-card {
-  width: 100%;
-  flex: 1 1 100%;
-  margin-top: 16px;
-}
-.full-width {
-  width: 100%;
-  flex: 1 1 100%;
-  margin-top: 16px;
-}
-

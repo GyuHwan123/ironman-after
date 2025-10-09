@@ -1,169 +1,524 @@
-/*project/IronmanView/src/styles/PostureAnalysis.css*/
-/* 메인 컨테이너 */
+/* project/IronmanView/src/styles/PostureAnalysis.css */
+
+/* ===== 메인 컨테이너 ===== */
 .posture-container {
-    display: flex;
-    width: 100vw;
-    height: 100vh;
-    background-color: #1e1e1e;
-    color: white;
-  }
-  
-  /* 좌측 패널 */
-  .posture-left {
-    width: 430px;
-    padding: 16px;
-    background-color: #2a2a2a;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  /* 헤더 */
-  .posture-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  
-  .logo {
-    font-size: 20px;
-  }
-  
-  .settings-icon {
-    font-size: 18px;
-  }
-  
-  /* 운동/실패 횟수 */
-  .posture-stats {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-  
-  .stat-box {
-    background-color: #444;
-    border-radius: 8px;
-    padding: 8px;
-    flex: 1;
-    text-align: center;
-  }
-  
-  .stat-label {
-    font-size: 14px;
-    color: #ccc;
-  }
-  
-  .stat-count {
-    font-size: 18px;
-    font-weight: bold;
-  }
-  
-  /* 피드백 음성 */
-  .feedback-toggle {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #444;
-    padding: 8px 12px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-  }
-  
-  .feedback-button {
-    background: none;
-    border: none;
-    font-size: 20px;
-    color: white;
-    cursor: pointer;
-  }
-  
-  /* 운동 버튼 목록 */
-  .exercise-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  
-  .exercise-btn {
-    background-color: #333;
-    color: white;
-    padding: 6px 12px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
-  }
-  
-  .exercise-btn.active {
-    background-color: #fbd157;
-    color: #000;
-  }
-  
-  /* 가이드 영상 */
-  .guide-video {
-    width: 100%;
-    aspect-ratio: 1 / 1.2;
-    background-color: black;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  
-  .video-placeholder {
-    text-align: center;
-    padding: 40px 0;
-    background-color: #333;
-    border-radius: 12px;
-  }
-  
-  /* 우측 카메라 영역 */
-  .posture-right {
-    flex: 1;
-    background-color: #2f2f2f;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .camera-placeholder {
-    width: 90%;
-    height: 90%;
-    background-color: #aaa;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #222;
-  }
-  
-  .capture-thumbnails {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+              url('/images/bg/fitness_center5.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+}
+
+/* ===== 좌측 패널 ===== */
+.posture-left {
+  width: 430px;
+  padding: 16px;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4));
+  display: flex;
+  flex-direction: column;
+}
+
+/* 헤더 */
+.posture-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.logo { width: 60px; height: auto; }
+.settings-icon { font-size: 18px; }
+
+/* 통계 박스 */
+.posture-stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.stat-box {
+  background: rgba(0,0,0,.35);
+  border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 8px;
+  padding: 8px;
+  flex: 1;
+  text-align: center;
+  color: white;
+}
+.stat-label { font-size: 14px; color: #ccc; }
+.stat-count { font-size: 18px; font-weight: bold; }
+
+/* 피드백 토글 */
+.feedback-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,.35);
+  border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.feedback-button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+/* 운동 버튼 목록 */
+.exercise-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
+  margin-bottom: 12px;
 }
-
-.thumbnail-img {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
+.exercise-btn {
+  background-color: #333;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
   cursor: pointer;
-  border: 2px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+.exercise-btn.active {
+  background-color: #fbd157;
+  color: #000;
 }
 
-.thumbnail-img:hover {
-  border-color: #aaa;
+/* 가이드 영상 프레임 (좌측 패널 내부용, 필요 시 사용) */
+.guide-video {
+  width: 100%;
+  aspect-ratio: 1 / 1.2;
+  background-color: black;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.video-placeholder {
+  text-align: center;
+  padding: 40px 0;
+  background-color: #333;
+  border-radius: 12px;
 }
 
-.capture-preview {
-  margin-top: 4px;
+/* ===== 우측 카메라 영역 ===== */
+.posture-right {
+  flex: 1;
+  background-color: #2f2f2f;
+  display: flex;
+  
+  flex-direction: column;     
+  align-items: stretch;       
+  justify-content: flex-start;
+  gap: 10px;                 
+  padding: 20px;
+  margin: 20px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;           
+}
+
+.camera-placeholder {
+  width: 90%;
+  height: 90%;
+  background-color: #aaa;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #222;
+}
+
+.video-container {
+  position: relative;
+  flex: 1 1 auto;        
+  height: auto;
+  min-height: 0;
+  background: #0f1824;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+.cam-viewport { position: static; display: inline-block; overflow: visible; }
+.cam-viewport video, .cam-viewport canvas { display: block; max-width: 100%; }
+
+/* 시작 오버레이 */
+.start-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999; 
+  pointer-events: auto; 
+}
+
+.start-btn {
+  z-index: 10000; 
+}
+
+
+/* ===== 캡처 썸네일 ===== */
+.capture-thumbnails { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.thumbnail-img { width: 80px; height: 80px; object-fit: cover; cursor: pointer; border: 2px solid transparent; }
+.thumbnail-img:hover { border-color: #aaa; }
+.capture-preview { margin-top: 4px; text-align: center; }
+.preview-img { width: 400px; max-width: 100%; border: 1px solid #ccc; margin-bottom: 8px; }
+
+/* ===== 실시간 자세 막대 (운동 중에만 표시) ===== */
+.realtime-pills-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #1f2937;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.realtime-row {
+  display: flex;
+  flex-wrap: wrap;      /* 길면 자동 줄바꿈 */
+  gap: 6px 8px;
+  margin-bottom: 0;
+}
+.pill-seg {
+  width: 16px; height: 10px;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+  opacity: 0.95;
+}
+.pill-seg.good { background: #22c55e; }  
+.pill-seg.bad  { background: #ef4444; }  
+
+/* =====  진행률/타이머 바  ===== */
+.video-status-bar-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1f2937;                
+  padding: 10px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  color: #f3f4f6;
+  font-size: 20px;
+  gap: 20px;
+}
+.progress-container { flex: 1; }
+.progress-label {
+  display: flex; justify-content: space-between;
+  font-weight: 600; margin-bottom: 6px;
+}
+.progress-percent { color: #10b981; }   
+.progress-bar {
+  position: relative;
+  background: #374151;
+  height: 20px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  background: linear-gradient(90deg, #4ade80, #22c55e);
+  height: 100%;
+  transition: width 0.3s ease;
+}
+.progress-text { margin-top: 1px; font-size: 16px; opacity: 0.8; }
+
+.timer-container {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 16px; font-weight: 700; color: #facc15; 
+}
+.timer-icon { font-size: 18px; }
+
+/* ============================== */
+/* ===== 운동 종료 안내 모달 ===== */
+/* ============================== */
+.end-overlay{
+  position: fixed; inset: 0;
+  z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.exercise-now-next {
+  position: absolute;
+  top: 10px;       
+  left: 10px;     
+  display: flex;
+  gap: 10px;
+  z-index: 9999;   
+}
+
+.exercise-now-next .card {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  min-width: 120px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.exercise-now-next .label {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.exercise-now-next .title {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.exercise-now-next .info {
+  font-size: 13px;
+}
+
+.exercise-now-next .card.active {
+  background: #fff;
+  color: #000;
+  text-shadow: none;
+}
+.exercise-now-next .card.active .label {
+  color: #000;
+}
+.exercise-now-next .card.active .title {
+  color: #000;
+}
+.exercise-now-next .card.active .info {
+  color: #000;
+}
+
+.exercise-carousel {
+  position: static;      /* ⬅ 절대배치 제거 */
+  z-index: auto;
+  width: 100%;
+  --card-w: 180px;
+  --gap: 10px;
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: normal;
+  padding: 0 4px;        /* 좌우 살짝 여백 */
+  scroll-behavior: smooth;
+}
+.exercise-carousel .carousel-track { display: flex; gap: var(--gap); }
+.exercise-now-next .card { flex: 0 0 var(--card-w); width: var(--card-w); min-width: var(--card-w); }
+
+
+.exercise-now-next .card.active {
+  background: #fff;
+  color: #000;
+  text-shadow: none;
+}
+.exercise-now-next .card.active .label,
+.exercise-now-next .card.active .title,
+.exercise-now-next .card.active .info {
+  color: #000;
+}
+
+.exercise-carousel::-webkit-scrollbar { height: 6px; }
+.exercise-carousel::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.25);
+  border-radius: 999px;
+}
+
+.end-card{
+  width: min(480px, 92vw);
+  background: rgba(17,17,17,0.95);
+  color: #eaeaea;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
   text-align: center;
 }
 
-.preview-img {
-  width: 400px;
-  max-width: 100%;
-  border: 1px solid #ccc;
-  margin-bottom: 8px;
+.end-title{
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
 }
+
+.end-desc{
+  margin: 0 0 14px;
+  color: #bbbbbb;
+  font-size: 14px;
+}
+
+.end-progress{
+  display: flex; flex-direction: column; gap: 6px; align-items: center;
+  margin-top: 6px;
+}
+
+.end-progress-bar{
+  width: 100%;
+  height: 10px;
+  background: #171717;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #2b2b2b;
+}
+
+.end-progress-fill{
+  height: 100%;
+  background: linear-gradient(90deg, #FBD157, #ffe08c);
+  transition: width .3s ease;
+}
+
+.end-count{
+  font-size: 12px; color: #aaa;
+}
+
+.end-actions{
+  display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap;
+}
+
+.end-btn{
+  background: #161616; color: #fff;
+  border: 1px solid #2b2b2b;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform .12s ease, background .12s ease;
+}
+.end-btn:hover{ background:#1c1c1c; transform: translateY(-1px); }
+
+.end-btn-primary{
+  background:#222; color:#000; border:1px solid #2b2b2b;
+  position: relative; overflow: hidden;
+}
+.end-btn-primary::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background: linear-gradient(90deg, #FBD157, #ffe08c);
+  opacity:.92;
+}
+.end-btn-primary:hover{ transform: translateY(-1px); }
+
+.video-wrapper video,
+.video-wrapper canvas,
+.video-wrapper img {
+  position: absolute;
+  inset: 0;                 
+  width: 100%;
+  height: 100%;
+  object-fit: contain;     
+  display: block;
+  z-index: 1;              
+}
+
+.video-wrapper .video-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;         /* wrapper 가로 끝~끝 */
+  padding: 8px 10px;
+  z-index: 10;      /* 영상 위, 오버레이 아래 */
+  pointer-events: none;
+  font-size: 20px;
+}
+.video-wrapper .hud-row { display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; }
+.video-wrapper .timer-box,
+.video-wrapper .progress-mini {
+  pointer-events:auto; background:rgba(0,0,0,.55);
+  color:#fff; padding:8px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.14);
+}
+.video-wrapper .progress-mini .mini-bar{
+  width:100%; height:10px; background:rgba(255,255,255,.22);
+  border-radius:999px; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);
+}
+.video-wrapper .progress-mini .mini-fill{
+  height:100%; background:linear-gradient(90deg,#FBD157,#FFE08C); transition:width .25s ease;
+}
+
+
+/* 카드 공통 */
+.video-wrapper .timer-box,
+.video-wrapper .progress-mini {
+  pointer-events: auto;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+/* 진행률 바 */
+.video-wrapper .progress-mini { min-width: 220px; max-width: 360px; }
+.video-wrapper .progress-mini .mini-head{
+  display:flex; align-items:center; justify-content:space-between;
+  font-weight:700; margin-bottom:6px;
+}
+.video-wrapper .progress-mini .mini-bar{
+  width:100%; height:10px;
+  background: rgba(255,255,255,0.22);
+  border-radius:999px; overflow:hidden;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.2);
+}
+.video-wrapper .progress-mini .mini-fill{
+  height:100%; width:0%;
+  background: linear-gradient(90deg,#57fb88,#57fb88);
+  transition: width .25s ease;
+}
+.video-wrapper .progress-mini .mini-text{
+  margin-top:10px; font-size:20px; opacity:.9;
+}
+
+
+.video-wrapper {
+  position: relative;
+  width: 100%;      
+  height: 100%;     
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+
+.video-wrapper .start-overlay.in-wrapper {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 20;
+}
+
+/* ── 진행률 바를 영상 가로폭과 100% 일치시키기 ── */
+.video-wrapper .video-hud { left: 0; right: 0; } /* 이미 있지만 안전차원 고정 */
+
+.video-wrapper .hud-row{
+  display: block;              /* 한 줄 배치 → 세로 배치로 전환 */
+}
+
+.video-wrapper .timer-box{
+  display: inline-flex;        /* 타이머는 좌측에 작게 */
+  margin-bottom: 8px;          /* 타이머 아래로 간격 */
+}
+
+.video-wrapper .progress-mini{
+  width: 100%;                 /* ⬅︎ 핵심: 영상(=wrapper) 폭과 동일 */
+  max-width: none;             /* 이전 max-width(360px) 제거 */
+  min-width: 0;                /* flex 축소 허용 */
+  margin: 0;                   /* 불필요 여백 제거 */
+}
+
+.video-wrapper .progress-mini .mini-bar{ width: 100%; }
