@@ -314,23 +314,16 @@ def make_routine(question):
     if check == 'yes':
         chat_history.append({"role":"user","content": f"{question}"})
         chat_history.popleft()
-        chat_history.appendleft({
-            "role": "system",
-            "content": chat_prompt
-            })
         
         response = client.chat.completions.create(
             model="gpt-4o",
-            messages=list(chat_history),
+            messages=[{"role": "system", "content": chat_prompt}] + list(chat_history),
             max_tokens=3000
         )
         chat_history.popleft()
         chat_history.popleft()
         chat_history.append({"role":"assistant", "content":f"{response.choices[0].message.content}"})
-        chat_history.appendleft({
-            "role": "system",
-            "content": chat_prompt
-            })
+        
         yes_or_no = check_routine(response.choices[0].message.content)
         print(yes_or_no)
         if yes_or_no == "yes":
